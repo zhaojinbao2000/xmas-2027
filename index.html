@@ -250,7 +250,7 @@
     }
 
     .card-title {
-      font-size: 18.5px;
+      font-size: 18px;
       font-weight: 700;
       color: #ffe8b8;
       line-height: 1.38;
@@ -259,7 +259,7 @@
 
     .card-body {
       font-size: 13.5px;
-      line-height: 1.68;
+      line-height: 1.65;
       color: rgba(242, 244, 255, 0.9);
     }
 
@@ -357,6 +357,9 @@
 <body>
   <canvas id="canvas"></canvas>
 
+  <!-- 如果你往仓库上传了 bgm.mp3，或者把这里的 ./bgm.mp3 换成在线 MP3 链接，就会优先播它；没有则自动播内置八音盒 -->
+  <audio id="bgmAudio" src="./bgm.mp3" loop preload="auto" playsinline></audio>
+
   <div class="header" id="header">
     <div class="title">Merry Christmas & Happy 2027</div>
     <div class="subtitle">✨ 群星凝聚 · 献给最特别的谢同学 ✨</div>
@@ -368,51 +371,51 @@
   <div class="loading-hint" id="loadingHint">✨ 满天星尘正在空中起舞，准备为你凝聚圣诞树...</div>
 
   <div class="bottom-bar" id="bottomBar">
-    <button class="open-invite-btn" id="openInviteBtn">💌 致谢女士：有一份 12.31 跨年邀请函待查收</button>
-    <div class="tip-text">👆 左右滑动旋转圣诞树 · 点击任意处绽放烟花</div>
+    <button class="open-invite-btn" id="openInviteBtn">💌 致谢女士：12.31 佛山深夜跨年方案请查收</button>
+    <div class="tip-text">👆 左右滑动旋转圣诞树 · 点击任意处放烟花与开音乐</div>
   </div>
 
   <!-- 邀请函弹窗 -->
   <div class="modal-mask" id="modalMask">
     <div class="invite-card" id="inviteCard">
       <button class="close-btn" id="closeBtn">×</button>
-      <div class="card-badge">VIP 跨年专属函件 · 编号 20261231</div>
-      <div class="card-title">关于诚邀【谢女士】共赴<br>2026-2027 跨年之约的正式函</div>
+      <div class="card-badge">VIP 深夜跨年专属函 · 佛山站 20261231</div>
+      <div class="card-title">关于诚邀【谢女士】12.31 深夜<br>共赴 2027 跨年之约的正式函</div>
 
       <div class="card-body">
         尊贵的 <span class="highlight">谢同学 / 谢女士</span>：<br>
-        2026 年的进度条即将加载完毕，在这颗圣诞树的星光见证下，现正式向您发出 <span class="highlight">12月31日（周四）</span> 跨年晚间档期最高优先级预约！
+        知道您 31 号晚上 8 点才落地广州、到我这都 10 点多了，赶路肯定又累又饿！本专属接待办连夜升级为<span class="highlight">「不赶时间 · 暖胃海底捞跨年专场」</span>：
       </div>
 
       <div class="schedule-box">
         <div class="schedule-item">
-          <div class="schedule-time">🍲 18:30</div>
-          <div><span class="highlight">海底捞跨年专场</span>：甩锅不甩手！番茄牛油锅底管够，毛肚虾滑脆骨全给谢女士安排上，顺便看店员小哥跨年整活～</div>
+          <div class="schedule-time">🏠 22:15</div>
+          <div><span class="highlight">花曼沁园接驾歇息</span>：先回来放好行李、洗把脸喘口气，不让你拖着箱子满大街赶场～</div>
         </div>
         <div class="schedule-item">
-          <div class="schedule-time">🌙 21:00</div>
-          <div><span class="highlight">城市漫步 & 甜品局</span>：吃饱喝足散散步、拍拍好看的跨年氛围照，把 2026 的疲惫全留在风里。</div>
+          <div class="schedule-time">🍲 22:50</div>
+          <div><span class="highlight">海底捞深夜跨年场</span>（创意园/东方广场店）：我会提前订座/线上卡点取号，绝不让你干等！喝口热番茄汤暖胃，毛肚虾滑管够，刚好边吃边等零点～</div>
         </div>
         <div class="schedule-item">
           <div class="schedule-time">🎆 23:59</div>
-          <div><span class="highlight">零点倒数时刻</span>：一起倒数 3、2、1，成为 2027 年第一个互相说“新年快乐”的人！</div>
+          <div><span class="highlight">零点跨年抱抱</span>：一起喊 3、2、1！把 2026 的风尘仆仆全留在热气里，2027 的第一秒抱紧彼此！（要是到得更晚，咱就先 0 点拥抱跨完年再去吃第一顿宵夜！）</div>
         </div>
       </div>
 
       <div class="card-body" style="font-size: 12.5px; color: rgba(255,225,185,0.85);">
-        📍 备注：本人已备好胃口、钱包和满满的诚意，请问谢女士赏脸吗？
+        📍 备注：吃饱喝足慢悠悠回家睡觉，全程不用操心攻略，请问谢女士批示同意吗？
       </div>
 
       <div class="btn-group" id="btnGroup">
-        <button class="btn-accept" id="acceptBtn">💖 同意赴约（海底捞我吃定了！）</button>
+        <button class="btn-accept" id="acceptBtn">💖 批准！12.31 晚十点不见不散</button>
         <button class="btn-reject" id="rejectBtn">🙈 容我再考虑考虑</button>
       </div>
 
       <div class="accepted-banner" id="acceptedBanner">
-        <div style="font-size: 20px; margin-bottom: 6px;">🎉 预约生效啦！</div>
+        <div style="font-size: 20px; margin-bottom: 6px;">🎉 深夜专场预约生效！</div>
         <div style="font-size: 14px; color: #ffe7b8; line-height: 1.6;">
-          已锁定 <span class="highlight">2026年12月31日</span> 谢女士全天晚间档期！<br>
-          请 <span class="highlight">截屏发给我</span> 领取海底捞专属买单权 ✨
+          已锁定 <span class="highlight">12月31日 22:00+</span> 谢女士接驾 & 海底捞席位！<br>
+          路上注意安全，请 <span class="highlight">截屏发给我</span> 生效哦 ✨
         </div>
       </div>
     </div>
@@ -470,7 +473,6 @@
       return 0.72 + 0.34 * Math.pow(local, 0.72);
     }
 
-    // 为每颗粒子附加“空中乱舞3D初始空间坐标与飞舞频率”
     function makeChaosProps(yNorm) {
       const spreadR = 160 + Math.random() * 240;
       const theta = Math.random() * Math.PI * 2;
@@ -482,7 +484,6 @@
         fy: 0.6 + Math.random() * 1.0,
         fz: 0.7 + Math.random() * 1.1,
         ph: Math.random() * Math.PI * 2,
-        // 越靠近底部的粒子越早开始聚拢，越靠近顶部的粒子舞动更久，形成渐进聚拢的壮观感
         gatherStart: 2.1 + (1 - Math.min(Math.max(yNorm, 0), 1)) * 2.3 + Math.random() * 0.9,
         gatherDur: 3.1
       };
@@ -490,7 +491,6 @@
 
     const treeParticles = [];
 
-    // 1. 7层立体松枝星尘
     for (let i = 0; i < 920; i++) {
       const t = Math.pow(Math.random(), 0.75);
       const env = getTierEnvelope(t);
@@ -515,7 +515,6 @@
       });
     }
 
-    // 2. 双股螺旋流光丝带
     for (let i = 0; i < 400; i++) {
       const t = i / 400;
       const strand = i % 2;
@@ -536,7 +535,6 @@
       });
     }
 
-    // 3. 宝石挂饰球
     const ornamentColors = ['ruby', 'gold', 'pink', 'cyan'];
     for (let i = 0; i < 72; i++) {
       const t = 0.12 + (i / 72) * 0.85;
@@ -554,7 +552,6 @@
       });
     }
 
-    // 4. 温暖树干光柱
     for (let i = 0; i < 50; i++) {
       const t = 0.96 + Math.random() * 0.11;
       treeParticles.push({
@@ -570,7 +567,6 @@
       });
     }
 
-    // 5. 树底魔法光环阵（同样从空中乱舞聚拢到地面成环）
     const baseRings = [];
     for (let i = 0; i < 165; i++) {
       const layer = i % 3;
@@ -648,26 +644,34 @@
 
     document.getElementById('replayBtn').addEventListener('click', () => {
       restartMorph();
-      toggleMusic(true);
+      startMusicOnce();
     });
 
     let rotY = 0;
     let rotSpeed = 0.0052;
     let isDragging = false;
     let lastX = 0;
+    let dragMoved = false;
 
     canvas.addEventListener('pointerdown', (e) => {
       isDragging = true;
+      dragMoved = false;
       lastX = e.clientX;
       spawnFirework(e.clientX, e.clientY, 26, 3.8);
     });
     window.addEventListener('pointermove', (e) => {
       if (!isDragging) return;
       const dx = e.clientX - lastX;
+      if (Math.abs(dx) > 3) dragMoved = true;
       rotY += dx * 0.008;
       lastX = e.clientX;
     });
     window.addEventListener('pointerup', () => { isDragging = false; });
+
+    // iOS Safari / 微信只信任 click 手势来解锁 audio.play()
+    canvas.addEventListener('click', () => {
+      startMusicOnce();
+    });
 
     function drawTopStar(x, y, t, scale, starBoost) {
       if (starBoost <= 0.01) return;
@@ -721,7 +725,6 @@
       ctx.globalCompositeOperation = 'source-over';
       ctx.clearRect(0, 0, W, H);
 
-      // 背景星空
       for (const s of stars) {
         const a = 0.2 + 0.65 * (0.5 + 0.5 * Math.sin(time * 2 + s.phase));
         ctx.fillStyle = `rgba(255, 248, 225, ${a})`;
@@ -739,7 +742,6 @@
 
       ctx.globalCompositeOperation = 'lighter';
 
-      // 成树后的柔和中心体积光
       const treeGlowFactor = Math.max(0, Math.min((animElapsed - 4.5) / 3.8, 1));
       if (treeGlowFactor > 0.01) {
         const auraSize = 460 * treeScale;
@@ -747,7 +749,6 @@
         ctx.drawImage(sprites.gold, centerX - auraSize / 2, centerY - auraSize / 2, auraSize, auraSize);
       }
 
-      // 1. 树底魔法环（从空中舞动着落入地面光环）
       const baseY = treeHeight * 0.5 + 22 * treeScale;
       for (const b of baseRings) {
         b.angle += b.speed * dt;
@@ -783,7 +784,6 @@
         ctx.drawImage(b.sprite, px - sz / 2, py - sz / 2, sz, sz);
       }
 
-      // 2. 圣诞树主粒子：空中乱舞 -> 螺旋漩涡慢聚 -> 定型成树
       for (const p of treeParticles) {
         const ang = p.baseAngle + rotY;
         const r = p.radius * treeScale;
@@ -802,7 +802,6 @@
         let iy = dy + (ty - dy) * m;
         let iz = dz + (tz - dz) * m;
 
-        // 聚拢过程中的漩涡旋转弧线
         if (m > 0 && m < 1) {
           const swirl = (1 - m) * Math.sin(m * Math.PI) * 3.8;
           const cosS = Math.cos(swirl), sinS = Math.sin(swirl);
@@ -824,7 +823,6 @@
         ctx.drawImage(p.sprite, sx - size / 2, sy - size / 2, size, size);
       }
 
-      // 3. 树聚拢完成（~8.4秒），点亮树顶星 + 冲击波 + 庆祝烟花
       const topScale = fov / (fov + camDist);
       const topX = centerX;
       const topY = centerY - treeHeight * 0.5 * topScale - 10 * treeScale;
@@ -861,7 +859,6 @@
         if (shockwave.alpha < 0.02) shockwave.active = false;
       }
 
-      // 飘雪
       for (const sn of snows) {
         sn.y += sn.vy;
         sn.x += sn.vx + Math.sin(time + sn.y * 0.01) * 0.3;
@@ -876,7 +873,6 @@
         ctx.drawImage(sprites.white, sn.x - sn.size / 2, sn.y - sn.size / 2, sn.size, sn.size);
       }
 
-      // 烟花
       for (let i = sparks.length - 1; i >= 0; i--) {
         const sp = sparks[i];
         sp.x += sp.vx;
@@ -897,62 +893,112 @@
     }
     requestAnimationFrame(animate);
 
-    // Web Audio 浪漫八音盒
+    // ================= 音乐系统：优先 ./bgm.mp3，无文件则自动切换《Merry Christmas Mr. Lawrence》 =================
+    const bgmAudio = document.getElementById('bgmAudio');
+    const musicBtn = document.getElementById('musicBtn');
+    let useMp3 = true;
+    bgmAudio.addEventListener('error', () => { useMp3 = false; });
+
     let audioCtx = null;
     let isPlaying = false;
-    let noteTimer = null;
-    const melody = [
-      [392, 0.4], [523.25, 0.4], [523.25, 0.2], [587.33, 0.2], [523.25, 0.2], [493.88, 0.2],
-      [440, 0.4], [440, 0.4], [440, 0.4],
-      [587.33, 0.4], [587.33, 0.2], [659.25, 0.2], [587.33, 0.2], [523.25, 0.2],
-      [493.88, 0.4], [392, 0.4], [392, 0.4],
-      [659.25, 0.4], [659.25, 0.2], [698.46, 0.2], [659.25, 0.2], [587.33, 0.2],
-      [523.25, 0.4], [440, 0.4], [392, 0.2], [392, 0.2],
-      [440, 0.4], [587.33, 0.4], [493.88, 0.4], [523.25, 0.8]
-    ];
-    let noteIndex = 0;
+    let hasStarted = false;
+    let synthTimer = null;
+    let stepIdx = 0;
 
-    function playNote(freq, dur) {
-      if (!audioCtx) return;
+    const N = {
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, Bb4: 466.16,
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00,
+      F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08
+    };
+    const steps = [
+      [N.A4, N.Bb3, 0.34], [N.E5, 0, 0.34], [N.A4, 0, 0.34], [N.D5, 0, 0.34],
+      [N.A4, N.F4, 0.34], [N.E5, 0, 0.34], [N.D5, 0, 0.34], [N.C5, 0, 0.34],
+      [N.A4, N.C4, 0.34], [N.E5, 0, 0.34], [N.A4, 0, 0.34], [N.D5, 0, 0.34],
+      [N.A4, N.G4, 0.34], [N.C5, 0, 0.34], [N.D5, 0, 0.34], [N.E5, 0, 0.34],
+      [N.A4, N.D4, 0.34], [N.F5, 0, 0.34], [N.A4, 0, 0.34], [N.E5, 0, 0.34],
+      [N.A4, N.A3, 0.34], [N.D5, 0, 0.34], [N.C5, 0, 0.34], [N.A4, 0, 0.34],
+      [N.G4, N.G3, 0.34], [N.D5, 0, 0.34], [N.C5, 0, 0.34], [N.A4, 0, 0.34],
+      [N.G4, N.C4, 0.68], [N.A4, 0, 0.68]
+    ];
+
+    function playBell(freq, dur, vol = 0.08, type = 'sine') {
+      if (!audioCtx || !freq) return;
+      const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur * 1.1);
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur * 2.2);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + dur * 1.15);
+      osc.start(now);
+      osc.stop(now + dur * 2.3);
     }
 
-    function loopMusic() {
+    function runSynth() {
       if (!isPlaying) return;
-      const [freq, dur] = melody[noteIndex];
-      playNote(freq, dur);
-      noteIndex = (noteIndex + 1) % melody.length;
-      noteTimer = setTimeout(loopMusic, dur * 1000);
+      const [lead, bass, dur] = steps[stepIdx];
+      playBell(lead, dur, 0.085, 'sine');
+      if (bass) playBell(bass, dur * 2.2, 0.045, 'triangle');
+      stepIdx = (stepIdx + 1) % steps.length;
+      synthTimer = setTimeout(runSynth, dur * 1000);
     }
 
-    const musicBtn = document.getElementById('musicBtn');
-    function toggleMusic(forceStart = false) {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      if (forceStart && isPlaying) return;
+    function setPlayingState(playing) {
+      isPlaying = playing;
+      musicBtn.classList.toggle('playing', playing);
+    }
 
-      isPlaying = forceStart ? true : !isPlaying;
-      if (isPlaying) {
-        musicBtn.classList.add('playing');
-        clearTimeout(noteTimer);
-        loopMusic();
+    function startMusic() {
+      if (isPlaying) return;
+      if (useMp3) {
+        bgmAudio.volume = 0.65;
+        bgmAudio.play().then(() => {
+          hasStarted = true;
+          setPlayingState(true);
+        }).catch((err) => {
+          if (err && err.name === 'NotAllowedError') {
+            hasStarted = false; // 下次真实点击再试，不禁用 MP3
+          } else {
+            useMp3 = false;
+            hasStarted = true;
+            startSynth();
+          }
+        });
       } else {
-        musicBtn.classList.remove('playing');
-        clearTimeout(noteTimer);
+        hasStarted = true;
+        startSynth();
       }
     }
-    musicBtn.addEventListener('click', () => toggleMusic(false));
 
-    // 邀请函弹窗 & 逃跑按钮交互
+    function startSynth() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      setPlayingState(true);
+      clearTimeout(synthTimer);
+      runSynth();
+    }
+
+    function stopMusic() {
+      setPlayingState(false);
+      if (useMp3) bgmAudio.pause();
+      clearTimeout(synthTimer);
+    }
+
+    function startMusicOnce() {
+      if (hasStarted) return;
+      startMusic();
+    }
+
+    musicBtn.addEventListener('click', () => {
+      hasStarted = true;
+      if (isPlaying) stopMusic();
+      else startMusic();
+    });
+
+    // ================= 邀请函弹窗 & 逃跑按钮交互 =================
     const modalMask = document.getElementById('modalMask');
     const openInviteBtn = document.getElementById('openInviteBtn');
     const closeBtn = document.getElementById('closeBtn');
@@ -987,7 +1033,7 @@
 
     openInviteBtn.addEventListener('click', () => {
       modalMask.classList.add('show');
-      toggleMusic(true);
+      startMusicOnce();
     });
 
     closeBtn.addEventListener('click', () => {
